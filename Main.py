@@ -1,18 +1,21 @@
-import core.User_Functions as User
-import core.Other as Other
-import core.Checks as Check
 from time import sleep
+
+import core.Checks as Check
+import core.Other as Other
+import core.User_Functions as User
+
 
 connection_status = Check.CheckConnection()
 if connection_status is False:
     quit()
-else:
-    Check.CheckDatabase() 
-Other.ClearScreen() 
-Other.Menu()
+
+Check.CheckDatabase()
+Other.ClearScreen()
 
 while True:
-    ans = input("Choose an Option Number: ")
+    Other.Menu()
+    ans = input("Choose an Option Number: ").strip()
+
     if ans == "1":
         User.BookTrain()
     elif ans == "2":
@@ -24,26 +27,18 @@ while True:
     elif ans == "5":
         User.AvailableTrains()
     elif ans == "6":
-        Other.ClearScreen()
-        Other.Menu()
+        User.AvailableStations()
     elif ans == "7":
-        Other.Menu()
+        Other.ClearScreen()
     elif ans == "8":
+        continue
+    elif ans == "9":
         Other.ClearScreen()
         Other.About()
-        while True:
-            ask = input("Do you want to Display Menu(Y/N): ")
-            if ask in ["Y", "y"]:
-                Other.Menu()
-                break
-            elif ask in ["N", "n"]:
-                break
-            else:
-                print("Please Enter either Y (Yes) or N (No)!")
-    elif ans == "9":
-        print("Closing all Connections..")
+    elif ans == "10":
+        print("Closing all connections...")
         sleep(0.5)
-        print("Thank You!")
+        print("Thank you!")
         quit()
     else:
-        print("Please Enter a Valid Option Number!")
+        print("Please enter a valid option number.")
